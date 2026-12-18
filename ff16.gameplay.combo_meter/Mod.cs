@@ -502,7 +502,7 @@ public class Mod : ModBase // <= Do not Remove.
             targetId = (long)bnpcRow, // not actually any internal id, but this pointer is unique per enemy ¯\_(ツ)_/¯
             isCliveAttack = cliveIds.Contains(atkSource) || (atkSource == 100 && attackTarget != 1), // Clive and torgal attacks, igornig torgal's heals
             isCliveTarget = cliveIds.Contains(attackTarget),
-            isHealOrEffect = attackTarget == 1 && rawDmg <= 0,
+            isHealOrEffect = cliveIds.Contains(attackTarget) && rawDmg <= 0,
             isRangedMagic = isRangedMagic,
             isLimitBreakAttack = isLimitBreakAttack
         };
@@ -520,7 +520,7 @@ public class Mod : ModBase // <= Do not Remove.
             if (!info.isHealOrEffect)
             {
                 comboGague.ComboCounter = 0;
-                comboGague.CurrentUnits = (int)(comboGague.CurrentUnits / comboGague.Level >= 4 ? 2.5 : 2);
+                comboGague.CurrentUnits = (int)(comboGague.CurrentUnits / (comboGague.Level >= 4 ? 2.5 : 2));
                 comboGague.UpdateGauge(isIncrease: false);
                 enemyAffected.Clear();
                 usedAttacks.Clear();
